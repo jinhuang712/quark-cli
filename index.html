@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <title>quark-cli</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="让 agent 管理你的夸克网盘。浏览、整理、上传、下载和分享都由它来做，你只负责扫码登录，以及批准有风险的操作。">
+<meta name="description" content="让 AI 帮你管夸克网盘。找文件、整理、上传、下载、分享，说一句话就行。">
 <link rel="canonical" href="https://project.huangjin.online/quark-cli/">
 <link rel="icon" href="assets/icon.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="quark-cli">
-<meta property="og:description" content="让 agent 管理你的夸克网盘。浏览、整理、上传、下载和分享都由它来做，你只负责扫码登录，以及批准有风险的操作。">
+<meta property="og:description" content="让 AI 帮你管夸克网盘。找文件、整理、上传、下载、分享，说一句话就行。">
 <meta property="og:url" content="https://project.huangjin.online/quark-cli/">
 <style>
 @font-face{font-family:'JetBrains Mono';font-weight:400 700;font-display:swap;src:url(assets/fonts/jetbrains-mono.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-:root{color-scheme:light;--bg:#fff;--ink:#0D1A2B;--dim:#56657A;--line:#D3DEF0;--soft:#EAF1FF;--accent:#1A5CFF;--mark:#1A5CFF;--cbg:#0D1A2B;--cink:#DDE8F8;--cline:#3C5170;--r:10px;--warn:#D98A00;--say:#1A5CFF;--sayink:#fff;--sans:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,'PingFang SC','Microsoft YaHei',monospace;--h1:700 44px/1.1 'JetBrains Mono',ui-monospace,Menlo,'PingFang SC','Microsoft YaHei',monospace;--h2:700 25px/1.35 'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif}
+:root{color-scheme:light;--bg:#fff;--ink:#0D1A2B;--dim:#56657A;--line:#D3DEF0;--soft:#EAF1FF;--accent:#1A5CFF;--mark:#1A5CFF;--cbg:#0D1A2B;--cink:#DDE8F8;--cline:#3C5170;--r:10px;--warn:#D98A00;--say:#1A5CFF;--sayink:#fff;--sans:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,'PingFang SC','Microsoft YaHei',monospace;--h1:700 44px/1.1 'JetBrains Mono',ui-monospace,Menlo,'PingFang SC','Microsoft YaHei',monospace;--h2:700 25px/1.35 'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif;--btn:#1A5CFF;--btnink:#fff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);overflow-x:clip}
 a{color:inherit;text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:2px;text-underline-offset:.28em}
@@ -65,72 +65,48 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:600}
 .docs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 34px}
 footer{margin-top:64px;border-top:1px solid var(--line);padding:22px 0 40px;color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
 @media(max-width:600px){.wrap{padding-left:18px;padding-right:18px}.intro{padding-top:18px}.lead{font-size:18px}dl,.docs,.pair{grid-template-columns:minmax(0,1fr)}.id .logo{width:48px;height:48px}pre{padding:14px}.cb{flex-direction:column;align-items:stretch;gap:0}.copy{align-self:flex-end;margin:0 10px 10px}section{padding-top:36px}.bar{padding-top:16px;padding-bottom:16px}.bar nav{gap:14px}table{min-width:520px}.t2{min-width:0}}
-.wrap{max-width:960px}.intro{padding-bottom:0}.lead{max-width:40em}.cap{color:var(--dim);font-size:14px;line-height:1.6;margin:14px 0 0}
-.top{background:#E6EEFF;--mark:#1A5CFF;--line:#B5C8EE;padding-bottom:52px;margin-bottom:12px}
+.wrap{max-width:960px}.intro{padding-top:44px;padding-bottom:0}.lead{max-width:34em;font-size:21px}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
+.go a{padding:11px 22px;border-radius:999px;text-decoration:none;font-weight:600;border:1.5px solid var(--btn);line-height:1.4}
+.go a:first-child{background:var(--btn);color:var(--btnink)}
+.go a:hover{filter:brightness(1.08);color:inherit}.go a:first-child:hover{color:var(--btnink)}
+.caps{list-style:none;padding:0;margin:0}
+.caps li{margin:0}.caps h3{margin:0;font-size:19px;line-height:1.45}.caps p{margin:5px 0 0;color:var(--dim);line-height:1.7}
+.start{counter-reset:s;list-style:none;padding:0;margin:0}
+.start>li{counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);gap:0 14px;margin:0 0 24px}
+.start>li:last-child{margin-bottom:0}
+.start>li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--btn);color:var(--btnink);font:700 16px/32px var(--sans);text-align:center}
+.start h3{margin:2px 0 4px;font-size:18px}.start p{margin:0;color:var(--dim)}.start figure{margin:12px 0 0}
+pre.w{font-size:12.500px;letter-spacing:-.1px;padding-right:0}section>:last-child,section>.wrap>:last-child{margin-bottom:0}
+.dev p{color:var(--dim);font-size:15px}.dev h2{font-size:19px}.dev .docs{font-size:15px}
+@media(max-width:600px){.intro{padding-top:22px}.lead{font-size:18px}h1{font-size:33px}pre.w{padding-right:14px}}
+
+.top{background:#E6EEFF;padding-bottom:56px;margin-bottom:8px}
 .id .logo{border-radius:14px}
-.scene{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:26px;margin-top:36px;align-items:stretch}
-.talk{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-.talk p{margin:0}
-.you,.it{padding:10px 16px;border-radius:16px;line-height:1.6;max-width:92%}
-.you{align-self:flex-end;background:#1A5CFF;color:#fff;border-bottom-right-radius:4px}
-.it{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
-.run{list-style:none;margin:0;padding:12px 16px;background:#0D1A2B;color:#DDE8F8;border-radius:10px;max-width:100%}
-.run li{margin:0;line-height:1.85;font-size:14px;padding-left:1.4em;text-indent:-1.4em;overflow-wrap:anywhere}
-.run li::before{content:"$";display:inline-block;width:1.4em;text-indent:0;color:#7FB0FF;font-family:var(--mono)}
-.run code{background:none;padding:0;font-size:14px}
-.drive{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.drive h2{font:600 15px/1.4 var(--sans);margin:0;padding:15px 20px;border-bottom:1px solid var(--line)}
-.drive ul{list-style:none;margin:0;padding:8px}
-.drive li{display:flex;align-items:center;gap:12px;margin:0;padding:11px 12px;border-radius:8px}
-.drive svg{width:24px;height:24px;flex:none}
-.drive .in{padding-left:42px}
-.drive .new{background:#EAF1FF}
-.tag{margin-left:auto;color:#1A4FD6;font-size:14px;text-align:right}
-.ask{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:start;margin-top:22px}
-.ask figure{margin:0}
-pre b{color:#8FC1FF;font-weight:700}
-.codes{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:6px 26px;color:var(--dim);font-size:15px}
-.codes li{margin:0}.codes b{font-family:var(--mono);color:var(--ink);margin-right:.5em}
-td:first-child{font-weight:700;font-size:17px;white-space:nowrap}
-td,th{padding-top:14px;padding-bottom:14px}
-.steps{list-style-position:inside;padding:0;margin:0}.steps li{margin:0 0 20px;font-weight:600}.steps figure{margin:10px 0 0;font-weight:400}.ask pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px}
-@media(max-width:760px){.scene,.ask{grid-template-columns:minmax(0,1fr)}.top{padding-bottom:36px}}
+.top .caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 20px;margin-top:62px}
+.caps li{position:relative;background:#fff;border-radius:0 12px 12px 12px;padding:22px 22px 24px}
+.caps li::before{content:"";position:absolute;left:0;top:-13px;width:86px;height:14px;background:#fff;border-radius:9px 9px 0 0;clip-path:polygon(0 0,82% 0,100% 100%,0 100%)}
+.ic{width:34px;height:34px;color:#1A5CFF;display:block;margin:0 0 12px}
+@media(max-width:860px){.top .caps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.top .caps{grid-template-columns:minmax(0,1fr);gap:28px}.caps li{padding:16px 18px 18px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 14px}.ic{width:30px;height:30px;margin:0}.top{padding-bottom:40px}}
 </style>
 </head>
 <body>
 <div class="top"><div class="wrap bar"><a href="https://huangjin.online/">huangjin.online</a><nav><a href="https://github.com/jinhuang712/quark-cli">GitHub</a></nav></div>
 <header class="wrap intro"><div class="id"><svg class="logo" aria-hidden="true" viewBox="0 0 106 106"><path fill="#0D1A2B" d="M0 0h106v106H0z"/><path fill="#2F6BFF" d="M28.8 8.8h8.4v8.4h-8.4zM38.8 8.8h8.4v8.4h-8.4zM48.8 8.8h8.4v8.4h-8.4zM58.8 8.8h8.4v8.4h-8.4zM68.8 8.8h8.4v8.4h-8.4zM18.8 18.8h8.4v8.4h-8.4zM28.8 18.8h8.4v8.4h-8.4zM38.8 18.8h8.4v8.4h-8.4zM48.8 18.8h8.4v8.4h-8.4zM58.8 18.8h8.4v8.4h-8.4zM68.8 18.8h8.4v8.4h-8.4zM78.8 18.8h8.4v8.4h-8.4zM8.8 28.8h8.4v8.4h-8.4zM18.8 28.8h8.4v8.4h-8.4zM28.8 28.8h8.4v8.4h-8.4zM68.8 28.8h8.4v8.4h-8.4zM78.8 28.8h8.4v8.4h-8.4zM88.8 28.8h8.4v8.4h-8.4zM8.8 38.8h8.4v8.4h-8.4zM18.8 38.8h8.4v8.4h-8.4zM78.8 38.8h8.4v8.4h-8.4zM88.8 38.8h8.4v8.4h-8.4zM8.8 48.8h8.4v8.4h-8.4zM18.8 48.8h8.4v8.4h-8.4zM78.8 48.8h8.4v8.4h-8.4zM88.8 48.8h8.4v8.4h-8.4zM8.8 58.8h8.4v8.4h-8.4zM18.8 58.8h8.4v8.4h-8.4zM78.8 58.8h8.4v8.4h-8.4zM88.8 58.8h8.4v8.4h-8.4zM8.8 68.8h8.4v8.4h-8.4zM18.8 68.8h8.4v8.4h-8.4zM28.8 68.8h8.4v8.4h-8.4zM78.8 68.8h8.4v8.4h-8.4zM88.8 68.8h8.4v8.4h-8.4zM18.8 78.8h8.4v8.4h-8.4zM28.8 78.8h8.4v8.4h-8.4zM38.8 78.8h8.4v8.4h-8.4zM48.8 78.8h8.4v8.4h-8.4zM28.8 88.8h8.4v8.4h-8.4zM38.8 88.8h8.4v8.4h-8.4zM48.8 88.8h8.4v8.4h-8.4zM58.8 88.8h8.4v8.4h-8.4z"/><path fill="#8FE0FF" d="M48.8 58.8h8.4v8.4h-8.4zM58.8 58.8h8.4v8.4h-8.4zM48.8 68.8h8.4v8.4h-8.4zM58.8 68.8h8.4v8.4h-8.4zM68.8 68.8h8.4v8.4h-8.4zM68.8 78.8h8.4v8.4h-8.4zM78.8 78.8h8.4v8.4h-8.4zM78.8 88.8h8.4v8.4h-8.4zM88.8 88.8h8.4v8.4h-8.4z"/></svg><h1>quark-cli</h1></div>
-<p class="lead">让 agent 管理你的夸克网盘。浏览、整理、上传、下载和分享都由它来做，你只负责扫码登录，以及批准有风险的操作。</p>
-<p class="facts"><span>非官方</span><span>Node 20+ 与 Chrome</span><span>在 macOS 上测试</span><span>MIT</span></p></header><div class="wrap"><div class="scene"><div class="talk"><p class="you">把这份报告传到网盘的 /WORK，再给我一个分享链接</p><ul class="run"><li><code>quark mkdir /WORK</code></li><li><code>quark upload ./report.pdf /WORK</code></li><li><code>quark share /WORK/report.pdf</code></li></ul><p class="it">传好了，这是分享链接，7 天内有效。</p></div><div class="drive"><h2>我的网盘</h2><ul><li class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1A5CFF" d="M2.500 6A2 2 0 0 1 4.500 4H9.300L11.500 6.500H19.500A2 2 0 0 1 21.500 8.500V18A2 2 0 0 1 19.500 20H4.500A2 2 0 0 1 2.500 18Z"/></svg><span>照片</span></li><li class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1A5CFF" d="M2.500 6A2 2 0 0 1 4.500 4H9.300L11.500 6.500H19.500A2 2 0 0 1 21.500 8.500V18A2 2 0 0 1 19.500 20H4.500A2 2 0 0 1 2.500 18Z"/></svg><span>旧资料</span></li><li class="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1A5CFF" d="M2.500 6A2 2 0 0 1 4.500 4H9.300L11.500 6.500H19.500A2 2 0 0 1 21.500 8.500V18A2 2 0 0 1 19.500 20H4.500A2 2 0 0 1 2.500 18Z"/></svg><span>WORK</span><span class="tag">新建</span></li><li class="new in"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" stroke="#1A5CFF" stroke-width="1.8" stroke-linejoin="round" d="M5.500 3H14L18.500 7.500V21H5.500Z"/><path fill="none" stroke="#1A5CFF" stroke-width="1.8" stroke-linejoin="round" d="M14 3V7.500H18.500"/></svg><span>report.pdf</span><span class="tag">已分享，7 天</span></li></ul></div></div></div></div>
+<p class="lead">让 AI 帮你管夸克网盘。找文件、整理、上传、下载、分享，说一句话就行。</p>
+<p class="facts"><span>非官方</span><span>macOS</span><span>免费开源</span></p></header><div class="wrap"><p class="go"><a href="#start">开始使用</a><a href="https://github.com/jinhuang712/quark-cli">查看源码</a></p><ul class="caps"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13a6.500 6.500 0 0 0 0-13zM15.300 15.300L20 20"/></svg><div><h3>找文件</h3><p>翻目录、按名字搜索，查看大小和修改时间。</p></div></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.500h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 13.200h6M12.700 10.700l2.500 2.500-2.500 2.500"/></svg><div><h3>整理</h3><p>新建文件夹、移动、改名。遇到同名文件会停下，不会覆盖。</p></div></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4.500M7.500 9L12 4.500L16.500 9M4 15.500V19.500h16v-4"/></svg><div><h3>上传</h3><p>一个文件或整个文件夹都可以，传到你指定的位置。</p></div></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.500V15M7.500 10.500L12 15l4.500-4.500M4 15.500V19.500h16v-4"/></svg><div><h3>下载</h3><p>整个文件夹一起下载，断了可以接着下。</p></div></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1.400 1.400M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1.400-1.400"/></svg><div><h3>分享</h3><p>生成分享链接，可以设有效期和提取码，也能随时取消。</p></div></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.500 3v5.500c0 4.500-3.200 7.800-7.500 9.500c-4.300-1.700-7.500-5-7.500-9.500V6zM8.500 12l2.500 2.500l4.500-5"/></svg><div><h3>删除前先问你</h3><p>先告诉你会删掉什么，你同意才动手。30 天内能在夸克客户端的回收站找回。</p></div></li></ul></div></div>
 <main class="wrap">
-<section><h2>安装</h2>
-<ol class="steps"><li>装好命令和 Claude Code skill<figure class="code"><div class="cb"><pre tabindex="0" class=w><code>curl -fsSL https://raw.githubusercontent.com/jinhuang712/quark-cli/main/install.sh | bash</code></pre><button class="copy" type="button">复制</button></div></figure></li><li>用夸克 APP 扫码，登录一次<figure class="code"><div class="cb"><pre tabindex="0" class=w><code>quark login</code></pre><button class="copy" type="button">复制</button></div></figure></li></ol>
-<p class="cap">需要 Node 20 以上和 Google Chrome。不用 sudo，不改 shell 配置。</p>
+<section id="start"><h2>怎么开始</h2>
+<ol class="start"><li><div><h3>安装</h3><p>在终端运行这一行，会连同 Claude Code 用的 skill 一起装好。需要 Node 20 以上和 Google Chrome。</p><figure class="code"><div class="cb"><pre tabindex="0" class=w><code>curl -fsSL https://raw.githubusercontent.com/jinhuang712/quark-cli/main/install.sh | bash</code></pre><button class="copy" type="button">复制</button></div></figure></div></li><li><div><h3>扫码登录</h3><p>第一次使用时会弹出二维码，用夸克 APP 扫一下。</p></div></li><li><div><h3>说你想做的事</h3><p>比如「把这份报告传到网盘，再给我一个分享链接」。</p></div></li></ol>
 </section>
-<section><h2>删除之前，先问你</h2>
-<p>agent 直接删除会被拦下。命令返回删除计划，并在 <code>next</code> 里写明下一步：先给你看，你同意了再删。</p>
-<div class="ask"><div class="talk"><p class="you">把 /旧资料 删掉</p><ul class="run"><li><code>quark rm /旧资料</code></li></ul><p class="it">会删掉 3 个文件夹、42 个文件，确认吗？</p><p class="you">删吧</p><ul class="run"><li><code>quark rm /旧资料 --yes</code></li></ul><p class="it">删好了，30 天内可以从回收站找回。</p></div><figure class="code"><figcaption>第一次运行时，agent 收到的内容</figcaption><div class="cb"><pre tabindex="0"><code>error: 没有 --yes，什么都没删。将要删除 /旧资料，共 3 个文件夹、42 个文件
-code: confirmation_required
-exit: 2
-<b>next: 把删除计划给用户看，用户同意后加 --yes 重新运行同一条命令</b>
-plan:
-  paths:
-    - /旧资料
-  folders: 3
-  files: 42</code></pre></div></figure></div>
-<ul class="codes"><li><b>0</b>成功</li><li><b>1</b>其他错误</li><li><b>2</b>用法不对</li><li><b>3</b>需要登录</li><li><b>4</b>找不到</li><li><b>5</b>夸克拒绝</li></ul>
-<p class="cap">退出码是固定的，agent 不用解析报错文字。</p>
-</section>
-<section><h2>能做什么</h2>
-<div class="scroll" tabindex="0"><table><thead><tr><th>类别</th><th>命令</th><th>说明</th></tr></thead><tbody><tr><td>浏览</td><td><code>ls</code> <code>search</code> <code>info</code></td><td>只读，每条约 0.4 秒</td></tr><tr><td>整理</td><td><code>mkdir</code> <code>mv</code> <code>rename</code> <code>rm</code></td><td>不会覆盖或合并同名文件</td></tr><tr><td>传输</td><td><code>upload</code> <code>download</code></td><td>支持文件夹，下载可以断点续传</td></tr><tr><td>分享</td><td><code>share</code> <code>shares</code> <code>unshare</code> <code>save</code></td><td>默认 7 天，也可以永久</td></tr><tr><td>账号</td><td><code>login</code> <code>whoami</code> <code>logout</code></td><td>扫码登录</td></tr></tbody></table></div>
-<p>默认输出 YAML，也支持 <code>--json</code>、<code>--markdown</code> 和 <code>--raw</code>。请求从你的电脑直接发往夸克，不经过第三方服务器。</p>
-</section>
-<section><h2>使用前请知道</h2>
+<section id="know"><h2>使用前请知道</h2>
 <aside class="note"><strong>这是非官方项目</strong>，与夸克、阿里巴巴没有任何关系，也未获得它们的认可。它使用夸克网页版的私有接口，夸克随时可能修改。批量操作可能触发风控，限制功能甚至封号，请先阅读夸克的用户协议，后果自负。</aside>
-<ul><li>登录态保存在本机 <code>~/.quark-cli/profile</code>，等同于账号密码，不要提交到 git 或拷给别人。</li><li>网页版不能下载 60 MB 以上的文件。可以改为创建分享链接（<code>--share-big</code>）。</li><li>转存别人的分享（<code>save</code>）还没有成功转存的测试记录。</li><li>只支持 Google Chrome，只在 macOS 上测试过。</li></ul>
+<ul><li>文件从你的电脑直接传到夸克，不经过别的服务器。</li><li>登录信息只存在你的电脑上，等同于账号密码，不要拷给别人。</li><li>60 MB 以上的文件不能直接下载，可以改为生成分享链接，再用夸克客户端下载。</li><li>转存别人的分享还没有成功的测试记录。</li><li>只在 macOS 上测试过。</li></ul>
 </section>
-<section><h2>文档</h2>
-<ul class=docs><li><a href="https://github.com/jinhuang712/quark-cli/blob/main/INSTALL.md">安装、升级、卸载</a></li><li><a href="https://github.com/jinhuang712/quark-cli/blob/main/FEATURES.md">功能说明</a></li><li><a href="https://github.com/jinhuang712/quark-cli/blob/main/CLI.md">命令参考</a></li><li><a href="https://github.com/jinhuang712/quark-cli/blob/main/skills/quark-cli/SKILL.md">agent skill</a></li><li><a href="https://github.com/jinhuang712/quark-cli/blob/main/SECURITY.md">安全说明</a></li><li><a href="https://github.com/jinhuang712/quark-cli/blob/main/TODO.md">未解决的问题</a></li></ul>
+<section id="dev" class="dev"><h2>给 agent 和开发者</h2>
+<p>底层是一个命令行工具 <code>quark</code>，agent 通过它干活，你也可以在终端或脚本里直接用。</p>
+<ul class=docs><li><a href="https://github.com/jinhuang712/quark-cli/blob/main/INSTALL.md">安装、升级、卸载</a></li><li><a href="https://github.com/jinhuang712/quark-cli/blob/main/CLI.md">命令参考</a></li><li><a href="https://github.com/jinhuang712/quark-cli/blob/main/FEATURES.md">功能说明</a></li><li><a href="https://github.com/jinhuang712/quark-cli/blob/main/skills/quark-cli/SKILL.md">agent 用的 skill</a></li><li><a href="https://github.com/jinhuang712/quark-cli/blob/main/SECURITY.md">安全说明</a></li><li><a href="https://github.com/jinhuang712/quark-cli/blob/main/TODO.md">未解决的问题</a></li></ul>
 </section>
 </main>
 <div class="wrap"><footer><span><a href="https://github.com/jinhuang712/quark-cli">github.com/jinhuang712/quark-cli</a></span><span>MIT</span></footer></div>

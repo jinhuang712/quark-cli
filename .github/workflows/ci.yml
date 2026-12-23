@@ -16,11 +16,12 @@ jobs:
   test:
     # Only the offline unit tests run here. The e2e and failure tests need a logged-in Quark
     # account and a real drive, so they run on a maintainer's machine before each release.
+    # macOS has its own workflow, macos.yml: its runners can keep a push waiting for 15 minutes.
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest]
         node: ["20", "24"]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -32,6 +33,7 @@ jobs:
 
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

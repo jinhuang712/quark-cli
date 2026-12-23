@@ -1,0 +1,27 @@
+name: macOS
+
+# The unit tests on macOS, the system this tool is used on. Once a week and by hand, for example before a release;
+# every push runs the same tests on Linux in ci.yml.
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        node: ["20", "24"]
+    runs-on: macos-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm test

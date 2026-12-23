@@ -16,7 +16,7 @@ jobs:
   test:
     # Only the offline unit tests run here. The e2e and failure tests need a logged-in Quark
     # account and a real drive, so they run on a maintainer's machine before each release.
-    # macOS has its own workflow, macos.yml: its runners can keep a push waiting for 15 minutes.
+    # Linux only: GitHub's macOS runners can keep a push waiting for 15 minutes, and the maintainer works on macOS.
     strategy:
       matrix:
         node: ["20", "24"]

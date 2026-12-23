@@ -33,7 +33,7 @@ npm run format         # oxfmt；提交前跑一次，CI 里是 format:check
 
 端到端和失败路径测试要真实的夸克账号和网盘，所以 CI 跑不了，**发布前由维护者在本机跑**。它们用登录态的副本（不碰原件），网盘上的写操作只在带时间戳的 `quark-cli-test-*` 文件夹里，测完自动删，并且删除前会检查前缀。
 
-每次推送在 Linux 上跑 `npm test`，30 秒内出结果。macOS 上的 `npm test` 每周一自动跑一次，发布前手动跑一次：`gh workflow run macos.yml`。不放在每次推送里，是因为 GitHub 的 macOS 机器常常要排队。
+CI 只在 Linux 上跑，30 秒内出结果。不用 macOS，是因为 GitHub 的 macOS 机器常常要排队，而维护者本机就是 macOS。
 
 没法自动测的（需要第二个账号的分享链接等）见 [TODO.md](TODO.md)。
 

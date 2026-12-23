@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <title>quark-cli</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="夸克网盘的命令行，主要给 agent 用：agent 在终端里浏览、整理、上传下载和分享你的网盘文件，你只负责扫码登录和批准有风险的操作。">
+<meta name="description" content="让 agent 管理你的夸克网盘。浏览、整理、上传、下载和分享都由它来做，你只负责扫码登录，以及批准有风险的操作。">
 <link rel="canonical" href="https://project.huangjin.online/quark-cli/">
 <link rel="icon" href="assets/icon.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="quark-cli">
-<meta property="og:description" content="夸克网盘的命令行，主要给 agent 用：agent 在终端里浏览、整理、上传下载和分享你的网盘文件，你只负责扫码登录和批准有风险的操作。">
+<meta property="og:description" content="让 agent 管理你的夸克网盘。浏览、整理、上传、下载和分享都由它来做，你只负责扫码登录，以及批准有风险的操作。">
 <meta property="og:url" content="https://project.huangjin.online/quark-cli/">
 <style>
 @font-face{font-family:'JetBrains Mono';font-weight:400 700;font-display:swap;src:url(assets/fonts/jetbrains-mono.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-:root{color-scheme:light;--bg:#fff;--ink:#0D1A2B;--dim:#56657A;--line:#D5DEEA;--soft:#EDF2FA;--accent:#1A5CFF;--mark:#1A5CFF;--cbg:#0D1A2B;--cink:#DDE8F8;--cline:#3C5170;--r:10px;--warn:#D98A00;--say:#1A5CFF;--sayink:#fff;--sans:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,'PingFang SC','Microsoft YaHei',monospace;--h1:700 44px/1.1 'JetBrains Mono',ui-monospace,Menlo,'PingFang SC','Microsoft YaHei',monospace;--h2:700 25px/1.35 'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif}
+:root{color-scheme:light;--bg:#fff;--ink:#0D1A2B;--dim:#56657A;--line:#D3DEF0;--soft:#EAF1FF;--accent:#1A5CFF;--mark:#1A5CFF;--cbg:#0D1A2B;--cink:#DDE8F8;--cline:#3C5170;--r:10px;--warn:#D98A00;--say:#1A5CFF;--sayink:#fff;--sans:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,'PingFang SC','Microsoft YaHei',monospace;--h1:700 44px/1.1 'JetBrains Mono',ui-monospace,Menlo,'PingFang SC','Microsoft YaHei',monospace;--h2:700 25px/1.35 'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);overflow-x:clip}
 :root[data-l=zh] .en,:root[data-l=en] .zh{display:none}
@@ -69,7 +69,37 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:600}
 .docs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 34px}
 footer{margin-top:64px;border-top:1px solid var(--line);padding:22px 0 40px;color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
 @media(max-width:600px){.wrap{padding-left:18px;padding-right:18px}.intro{padding-top:18px}.lead{font-size:18px}dl,.docs,.pair{grid-template-columns:minmax(0,1fr)}.id .logo{width:48px;height:48px}pre{padding:14px}.cb{flex-direction:column;align-items:stretch;gap:0}.copy{align-self:flex-end;margin:0 10px 10px}section{padding-top:36px}.bar{padding-top:16px;padding-bottom:16px}.bar nav{gap:14px}table{min-width:520px}.t2{min-width:0}}
-pre b{color:#8FC1FF;font-weight:700}.id .logo{border-radius:14px}</style>
+.wrap{max-width:960px}.intro{padding-bottom:0}.lead{max-width:40em}.cap{color:var(--dim);font-size:14px;line-height:1.6;margin:14px 0 0}
+.top{background:#E6EEFF;--mark:#1A5CFF;--line:#B5C8EE;padding-bottom:52px;margin-bottom:12px}
+.id .logo{border-radius:14px}
+.scene{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:26px;margin-top:36px;align-items:stretch}
+.talk{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.talk p{margin:0}
+.you,.it{padding:10px 16px;border-radius:16px;line-height:1.6;max-width:92%}
+.you{align-self:flex-end;background:#1A5CFF;color:#fff;border-bottom-right-radius:4px}
+.it{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.run{list-style:none;margin:0;padding:12px 16px;background:#0D1A2B;color:#DDE8F8;border-radius:10px;max-width:100%}
+.run li{margin:0;line-height:1.85;font-size:14px;padding-left:1.4em;text-indent:-1.4em;overflow-wrap:anywhere}
+.run li::before{content:"$";display:inline-block;width:1.4em;text-indent:0;color:#7FB0FF;font-family:var(--mono)}
+.run code{background:none;padding:0;font-size:14px}
+.drive{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.drive h2{font:600 15px/1.4 var(--sans);margin:0;padding:15px 20px;border-bottom:1px solid var(--line)}
+.drive ul{list-style:none;margin:0;padding:8px}
+.drive li{display:flex;align-items:center;gap:12px;margin:0;padding:11px 12px;border-radius:8px}
+.drive svg{width:24px;height:24px;flex:none}
+.drive .in{padding-left:42px}
+.drive .new{background:#EAF1FF}
+.tag{margin-left:auto;color:#1A4FD6;font-size:14px;text-align:right}
+.ask{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:start;margin-top:22px}
+.ask figure{margin:0}
+pre b{color:#8FC1FF;font-weight:700}
+.codes{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:6px 26px;color:var(--dim);font-size:15px}
+.codes li{margin:0}.codes b{font-family:var(--mono);color:var(--ink);margin-right:.5em}
+td:first-child{font-weight:700;font-size:17px;white-space:nowrap}
+td,th{padding-top:14px;padding-bottom:14px}
+.steps{list-style-position:inside;padding:0;margin:0}.steps li{margin:0 0 20px;font-weight:600}.steps figure{margin:10px 0 0;font-weight:400}.ask pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px}
+@media(max-width:760px){.scene,.ask{grid-template-columns:minmax(0,1fr)}.top{padding-bottom:36px}}
+</style>
 <script>
 {
 let l;try{l=localStorage.getItem('lang')}catch{}
@@ -81,18 +111,16 @@ const r=document.documentElement;r.dataset.l=l;r.lang=l==='zh'?'zh-CN':'en';
 <body>
 <div class="top"><div class="wrap bar"><a href="https://huangjin.online/">huangjin.online</a><nav><a href="https://github.com/jinhuang712/quark-cli">GitHub</a><div class="lang" role="group" aria-label="Language"><button data-set="zh" lang="zh-CN">中文</button><button data-set="en" lang="en">EN</button></div></nav></div>
 <header class="wrap intro"><div class="id"><svg class="logo" viewBox="50 38 92 92" aria-hidden="true"><path fill="#0D1A2B" d="M50 38h92v92H50z"/><defs><mask id="qh"><rect x="50" y="38" width="92" height="92" fill="#fff"/>    <rect x="60" y="48" width="72" height="72" fill="#fff"/>    <circle cx="96" cy="84" r="18" fill="#000"/>    <rect x="101" y="84" width="14" height="14" rx="3" fill="#fff"/>  </mask></defs><circle cx="96" cy="84" r="36" fill="#1a5cff" mask="url(#qh)"/></svg><h1>quark-cli</h1></div>
-<p class="lead"><span class="zh">夸克网盘的命令行，主要给 agent 用：agent 在终端里浏览、整理、上传下载和分享你的网盘文件，你只负责扫码登录和批准有风险的操作。</span><span class="en">A command line for Quark cloud drive, built for agents. The agent browses, tidies, uploads, downloads and shares your files. You scan the login code and approve what is risky.</span></p>
-<p class="facts"><span><span class="zh">非官方</span><span class="en">Unofficial</span></span><span><span class="zh">Node 20+ 与 Chrome</span><span class="en">Node 20+ and Chrome</span></span><span><span class="zh">在 macOS 上测试</span><span class="en">Tested on macOS</span></span><span>MIT</span></p></header></div>
+<p class="lead"><span class="zh">让 agent 管理你的夸克网盘。浏览、整理、上传、下载和分享都由它来做，你只负责扫码登录，以及批准有风险的操作。</span><span class="en">Let your agent run your Quark cloud drive. It browses, tidies, uploads, downloads and shares. You scan the login code and approve what is risky.</span></p>
+<p class="facts"><span><span class="zh">非官方</span><span class="en">Unofficial</span></span><span><span class="zh">Node 20+ 与 Chrome</span><span class="en">Node 20+ and Chrome</span></span><span><span class="zh">在 macOS 上测试</span><span class="en">Tested on macOS</span></span><span>MIT</span></p></header><div class="wrap"><div class="scene"><div class="talk"><p class="you"><span class="zh">把这份报告传到网盘的 /WORK，再给我一个分享链接</span><span class="en">Upload this report to /WORK on my drive and give me a share link</span></p><ul class="run"><li><code>quark mkdir /WORK</code></li><li><code>quark upload ./report.pdf /WORK</code></li><li><code>quark share /WORK/report.pdf</code></li></ul><p class="it"><span class="zh">传好了，这是分享链接，7 天内有效。</span><span class="en">Done. Here is the share link, valid for 7 days.</span></p></div><div class="drive"><h2><span class="zh">我的网盘</span><span class="en">My drive</span></h2><ul><li class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1A5CFF" d="M2.500 6A2 2 0 0 1 4.500 4H9.300L11.500 6.500H19.500A2 2 0 0 1 21.500 8.500V18A2 2 0 0 1 19.500 20H4.500A2 2 0 0 1 2.500 18Z"/></svg><span><span class="zh">照片</span><span class="en">Photos</span></span></li><li class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1A5CFF" d="M2.500 6A2 2 0 0 1 4.500 4H9.300L11.500 6.500H19.500A2 2 0 0 1 21.500 8.500V18A2 2 0 0 1 19.500 20H4.500A2 2 0 0 1 2.500 18Z"/></svg><span>旧资料</span></li><li class="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1A5CFF" d="M2.500 6A2 2 0 0 1 4.500 4H9.300L11.500 6.500H19.500A2 2 0 0 1 21.500 8.500V18A2 2 0 0 1 19.500 20H4.500A2 2 0 0 1 2.500 18Z"/></svg><span>WORK</span><span class="tag"><span class="zh">新建</span><span class="en">New</span></span></li><li class="new in"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" stroke="#1A5CFF" stroke-width="1.8" stroke-linejoin="round" d="M5.500 3H14L18.500 7.500V21H5.500Z"/><path fill="none" stroke="#1A5CFF" stroke-width="1.8" stroke-linejoin="round" d="M14 3V7.500H18.500"/></svg><span>report.pdf</span><span class="tag"><span class="zh">已分享，7 天</span><span class="en">Shared for 7 days</span></span></li></ul></div></div></div></div>
 <main class="wrap">
-<section><h2><span class="zh">你说一句，agent 来做</span><span class="en">You say it, the agent does it</span></h2>
-<ul class="say"><li><span class="zh">把这份报告传到网盘的 /WORK，再给我一个分享链接</span><span class="en">Upload this report to /WORK on my drive and give me a share link</span></li><li><span class="zh">看看网盘里有什么</span><span class="en">See what is on my drive</span></li><li><span class="zh">把 /旧资料 删掉</span><span class="en">Delete /旧资料</span></li></ul>
-<p><span class="zh">安装时会一并装好 Claude Code skill，agent 知道该用哪条命令。第一句话对应的命令是：</span><span class="en">The installer adds a Claude Code skill, so the agent knows which command to use. The first request becomes:</span></p>
-<figure class="code"><div class="cb"><pre tabindex="0"><code>quark mkdir /WORK
-quark upload ./report.pdf /WORK
-quark share /WORK/report.pdf</code></pre><button class="copy" type="button"><span class="zh">复制</span><span class="en">Copy</span></button></div></figure>
-<h3><span class="zh">失败时，告诉 agent 下一步</span><span class="en">A failure says what to do next</span></h3>
-<p><span class="zh">删除前必须先问你。没有 <code>--yes</code> 时什么都不会删，错误信息会列出删除计划，并在 <code>next</code> 里写明下一步：</span><span class="en">Deleting needs your consent. Without <code>--yes</code> nothing is removed: the error lists the plan, and <code>next</code> tells the agent to show it to you first. The tool prints in Chinese:</span></p>
-<figure class="code"><figcaption>$ quark rm /旧资料</figcaption><div class="cb"><pre tabindex="0"><code>error: 没有 --yes，什么都没删。将要删除 /旧资料，共 3 个文件夹、42 个文件
+<section><h2><span class="zh">安装</span><span class="en">Install</span></h2>
+<ol class="steps"><li><span class="zh">装好命令和 Claude Code skill</span><span class="en">Install the command and the Claude Code skill</span><figure class="code"><div class="cb"><pre tabindex="0" class=w><code>curl -fsSL https://raw.githubusercontent.com/jinhuang712/quark-cli/main/install.sh | bash</code></pre><button class="copy" type="button"><span class="zh">复制</span><span class="en">Copy</span></button></div></figure></li><li><span class="zh">用夸克 APP 扫码，登录一次</span><span class="en">Scan once with the Quark app</span><figure class="code"><div class="cb"><pre tabindex="0" class=w><code>quark login</code></pre><button class="copy" type="button"><span class="zh">复制</span><span class="en">Copy</span></button></div></figure></li></ol>
+<p class="cap"><span class="zh">需要 Node 20 以上和 Google Chrome。不用 sudo，不改 shell 配置。</span><span class="en">Needs Node 20 or later and Google Chrome. No sudo, and your shell configuration stays as it is.</span></p>
+</section>
+<section><h2><span class="zh">删除之前，先问你</span><span class="en">It asks before it deletes</span></h2>
+<p><span class="zh">agent 直接删除会被拦下。命令返回删除计划，并在 <code>next</code> 里写明下一步：先给你看，你同意了再删。</span><span class="en">A plain delete is refused. The command returns the plan, and <code>next</code> says what to do: show it to you first, and delete only when you agree.</span></p>
+<div class="ask"><div class="talk"><p class="you"><span class="zh">把 /旧资料 删掉</span><span class="en">Delete /旧资料</span></p><ul class="run"><li><code>quark rm /旧资料</code></li></ul><p class="it"><span class="zh">会删掉 3 个文件夹、42 个文件，确认吗？</span><span class="en">This removes 3 folders and 42 files. Go ahead?</span></p><p class="you"><span class="zh">删吧</span><span class="en">Yes</span></p><ul class="run"><li><code>quark rm /旧资料 --yes</code></li></ul><p class="it"><span class="zh">删好了，30 天内可以从回收站找回。</span><span class="en">Done. You can restore them from the recycle bin for 30 days.</span></p></div><figure class="code"><figcaption><span class="zh">第一次运行时，agent 收到的内容</span><span class="en">What the agent gets the first time</span></figcaption><div class="cb"><pre tabindex="0"><code>error: 没有 --yes，什么都没删。将要删除 /旧资料，共 3 个文件夹、42 个文件
 code: confirmation_required
 exit: 2
 <b>next: 把删除计划给用户看，用户同意后加 --yes 重新运行同一条命令</b>
@@ -100,17 +128,13 @@ plan:
   paths:
     - /旧资料
   folders: 3
-  files: 42</code></pre></div></figure>
-<p><span class="zh">退出码是固定的：0 成功，1 其他错误，2 用法不对，3 需要登录，4 找不到，5 夸克拒绝。</span><span class="en">Exit codes are fixed: 0 success, 1 other error, 2 wrong usage, 3 login needed, 4 not found, 5 refused by Quark.</span></p>
-</section>
-<section><h2><span class="zh">安装</span><span class="en">Install</span></h2>
-<figure class="code"><div class="cb"><pre tabindex="0" class=w><code>curl -fsSL https://raw.githubusercontent.com/jinhuang712/quark-cli/main/install.sh | bash</code></pre><button class="copy" type="button"><span class="zh">复制</span><span class="en">Copy</span></button></div></figure>
-<p><span class="zh">需要 Node 20 以上和本机的 Google Chrome。不用 sudo，不改 shell 配置。然后用夸克 APP 扫码登录一次：</span><span class="en">Needs Node 20 or later and Google Chrome. No sudo, and your shell configuration stays as it is. Then log in once by scanning the code with the Quark app:</span></p>
-<figure class="code"><div class="cb"><pre tabindex="0" class=w><code>quark login</code></pre><button class="copy" type="button"><span class="zh">复制</span><span class="en">Copy</span></button></div></figure>
+  files: 42</code></pre></div></figure></div>
+<ul class="codes"><li><b>0</b><span class="zh">成功</span><span class="en">success</span></li><li><b>1</b><span class="zh">其他错误</span><span class="en">other error</span></li><li><b>2</b><span class="zh">用法不对</span><span class="en">wrong usage</span></li><li><b>3</b><span class="zh">需要登录</span><span class="en">login needed</span></li><li><b>4</b><span class="zh">找不到</span><span class="en">not found</span></li><li><b>5</b><span class="zh">夸克拒绝</span><span class="en">refused by Quark</span></li></ul>
+<p class="cap"><span class="zh">退出码是固定的，agent 不用解析报错文字。</span><span class="en">Exit codes are fixed, so the agent never has to parse an error message.</span></p>
 </section>
 <section><h2><span class="zh">能做什么</span><span class="en">What it does</span></h2>
-<div class="scroll" tabindex="0"><table><thead><tr><th><span class="zh">类别</span><span class="en">Area</span></th><th><span class="zh">命令</span><span class="en">Commands</span></th><th><span class="zh">说明</span><span class="en">Notes</span></th></tr></thead><tbody><tr><td><span class="zh">账号</span><span class="en">Account</span></td><td><code>login</code> <code>whoami</code> <code>logout</code></td><td><span class="zh">扫码登录</span><span class="en">Log in with a QR code</span></td></tr><tr><td><span class="zh">浏览</span><span class="en">Browse</span></td><td><code>ls</code> <code>search</code> <code>info</code></td><td><span class="zh">只读，每条约 0.4 秒</span><span class="en">Read only, about 0.4 s each</span></td></tr><tr><td><span class="zh">整理</span><span class="en">Tidy</span></td><td><code>mkdir</code> <code>mv</code> <code>rename</code> <code>rm</code></td><td><span class="zh">删除的文件进回收站，30 天内可以找回</span><span class="en">Deleted files go to the recycle bin for 30 days</span></td></tr><tr><td><span class="zh">传输</span><span class="en">Transfer</span></td><td><code>upload</code> <code>download</code></td><td><span class="zh">支持文件夹，下载可以断点续传</span><span class="en">Folders work, and downloads resume</span></td></tr><tr><td><span class="zh">分享</span><span class="en">Share</span></td><td><code>share</code> <code>shares</code> <code>unshare</code> <code>save</code></td><td><span class="zh">默认 7 天，也可以永久</span><span class="en">7 days by default, or permanent</span></td></tr></tbody></table></div>
-<ul><li><span class="zh"><strong>每个命令只做一件事。</strong>不自动覆盖或合并同名文件，也不弹出提问。</span><span class="en"><strong>One command, one job.</strong> It never overwrites or merges files with the same name, and never stops to ask.</span></li><li><span class="zh"><strong>输出精简。</strong>默认 YAML，另有 <code>--json</code>、<code>--markdown</code>、<code>--raw</code>。</span><span class="en"><strong>Compact output.</strong> YAML by default, with <code>--json</code>, <code>--markdown</code> and <code>--raw</code>.</span></li><li><span class="zh"><strong>不经过第三方服务器。</strong>请求从你的电脑直接发往夸克。</span><span class="en"><strong>No third-party server.</strong> Requests go from your computer straight to Quark.</span></li></ul>
+<div class="scroll" tabindex="0"><table><thead><tr><th><span class="zh">类别</span><span class="en">Area</span></th><th><span class="zh">命令</span><span class="en">Commands</span></th><th><span class="zh">说明</span><span class="en">Notes</span></th></tr></thead><tbody><tr><td><span class="zh">浏览</span><span class="en">Browse</span></td><td><code>ls</code> <code>search</code> <code>info</code></td><td><span class="zh">只读，每条约 0.4 秒</span><span class="en">Read only, about 0.4 s each</span></td></tr><tr><td><span class="zh">整理</span><span class="en">Tidy</span></td><td><code>mkdir</code> <code>mv</code> <code>rename</code> <code>rm</code></td><td><span class="zh">不会覆盖或合并同名文件</span><span class="en">Never overwrites or merges files with the same name</span></td></tr><tr><td><span class="zh">传输</span><span class="en">Transfer</span></td><td><code>upload</code> <code>download</code></td><td><span class="zh">支持文件夹，下载可以断点续传</span><span class="en">Folders work, and downloads resume</span></td></tr><tr><td><span class="zh">分享</span><span class="en">Share</span></td><td><code>share</code> <code>shares</code> <code>unshare</code> <code>save</code></td><td><span class="zh">默认 7 天，也可以永久</span><span class="en">7 days by default, or permanent</span></td></tr><tr><td><span class="zh">账号</span><span class="en">Account</span></td><td><code>login</code> <code>whoami</code> <code>logout</code></td><td><span class="zh">扫码登录</span><span class="en">Log in with a QR code</span></td></tr></tbody></table></div>
+<p><span class="zh">默认输出 YAML，也支持 <code>--json</code>、<code>--markdown</code> 和 <code>--raw</code>。请求从你的电脑直接发往夸克，不经过第三方服务器。</span><span class="en">The output is YAML by default, with <code>--json</code>, <code>--markdown</code> and <code>--raw</code>. Requests go from your computer straight to Quark, with no third-party server.</span></p>
 </section>
 <section><h2><span class="zh">使用前请知道</span><span class="en">Before you use it</span></h2>
 <aside class="note"><span class="zh"><strong>这是非官方项目</strong>，与夸克、阿里巴巴没有任何关系，也未获得它们的认可。它使用夸克网页版的私有接口，夸克随时可能修改。批量操作可能触发风控，限制功能甚至封号，请先阅读夸克的用户协议，后果自负。</span><span class="en"><strong>This project is unofficial.</strong> It has no connection to Quark or Alibaba and is not endorsed by them. It uses the private interface of Quark’s web version, which can change at any time. Bulk operations may trigger risk control, including limits or an account ban. Read Quark’s terms first and use it at your own risk.</span></aside>
